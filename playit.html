@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Play!it - Jogos Open Source Gratuitos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #7c3aed;
+            --primary-dark: #5b21b6;
+            --secondary: #ec4899;
+            --bg-dark: #0f0f23;
+            --bg-card: #1a1a2e;
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --accent: #10b981;
+            --border: #2d2d44;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Animated Background */
+        body::before {
+            content: '';
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(124, 58, 237, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(236, 72, 153, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.1) 0%, transparent 50%);
+            animation: bgShift 15s ease-in-out infinite alternate;
+        }
+
+        @keyframes bgShift {
+            0% { transform: translateY(0) scale(1); }
+            100% { transform: translateY(-30px) scale(1.05); }
+        }
+
+        /* Header */
+        header {
+            background: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1.2rem 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { filter: drop-shadow(0 0 10px rgba(124, 58, 237, 0.5)); }
+            50% { filter: drop-shadow(0 0 20px rgba(236, 72, 153, 0.7)); }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: all 0.3s;
+            transform: translateX(-50%);
+        }
+
+        .nav-links a:hover::before {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .user-info {
+            display: none;
+            align-items: center;
+            gap: 1rem;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .user-info.logged-in {
+            display: flex;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.8rem 1.8rem;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            box-shadow: 0 4px 15px rgba(124, 58, 237, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(124, 58, 237, 0.6);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-download {
+            background: linear-gradient(135deg, var(--accent), #059669);
+            color: white;
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .btn-download:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.5);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 7rem 2rem 5rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: heroGlow 3s ease-in-out infinite alternate;
+            line-height: 1.3;
+        }
+
+        @keyframes heroGlow {
+            from { filter: drop-shadow(0 0 20px rgba(124, 58, 237, 0.4)); }
+            to { filter: drop-shadow(0 0 40px rgba(236, 72, 153, 0.6)); }
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .stat-card {
+            background: rgba(124, 58, 237, 0.1);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            font-family: 'Press Start 2P', cursive;
+            font-size: 2rem;
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+
+        /* Games Section */
+        .games-section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section-title {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .filter-btn {
+            padding: 0.6rem 1.5rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 25px;
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .game-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.4s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .game-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 15px 50px rgba(124, 58, 237, 0.3);
+        }
+
+        .game-image {
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(135deg, #1e1e3f, #2a2a4e);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            border-bottom: 2px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .game-card:hover .game-image::before {
+            left: 100%;
+        }
+
+        .game-content {
+            padding: 1.8rem;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 0.8rem;
+        }
+
+        .game-title {
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: var(--primary);
+            margin-bottom: 0.3rem;
+        }
+
+        .game-license {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--accent);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .game-desc {
+            color: var(--text-muted);
+            margin-bottom: 1.2rem;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .game-info {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .game-info-item {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .game-tags {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: rgba(124, 58, 237, 0.15);
+            color: var(--primary);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(124, 58, 237, 0.3);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            padding: 2.5rem;
+            border-radius: 20px;
+            max-width: 550px;
+            width: 100%;
+            border: 2px solid var(--primary);
+            animation: modalSlide 0.4s ease-out;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        @keyframes modalSlide {
+            from {
+                opacity: 0;
+                transform: translateY(-50px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .modal-title {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 2.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            line-height: 1;
+        }
+
+        .close-modal:hover {
+            transform: rotate(90deg);
+            color: var(--secondary);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.6rem;
+            color: var(--text);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text);
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(124, 58, 237, 0.3);
+        }
+
+        .form-link {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: var(--text-muted);
+        }
+
+        .form-link a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .form-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* Download Modal Specific */
+        .download-info {
+            background: rgba(124, 58, 237, 0.1);
+            border: 1px solid var(--primary);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .download-game-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .download-details {
+            display: grid;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        .download-detail {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .download-detail strong {
+            color: var(--text);
+        }
+
+        /* Ad Space in Download Modal */
+        .download-ad {
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.08), rgba(124, 58, 237, 0.08));
+            border: 2px solid rgba(236, 72, 153, 0.3);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            min-height: 280px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .download-ad::before {
+            content: '💰 PUBLICIDADE';
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--secondary);
+            background: var(--bg-card);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            border: 1px solid var(--secondary);
+            z-index: 1;
+        }
+
+        /* Espaço para o conteúdo do anúncio */
+        .download-ad > * {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Quando não houver anúncio, mostra mensagem */
+        .download-ad:empty::after {
+            content: 'Carregando anúncio...';
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .download-countdown {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid var(--accent);
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .countdown-text {
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .countdown-timer {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 2rem;
+            color: var(--accent);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-card);
+            border-top: 1px solid var(--border);
+            padding: 3rem 2rem 2rem;
+            margin-top: 5rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            font-family: 'Press Start 2P', cursive;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+        }
+
+        .footer-section p {
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        .footer-section a {
+            display: block;
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-bottom: 0.8rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            font-size: 1.2rem;
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .legal-notice {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .legal-notice p {
+            margin-bottom: 0.5rem;
+        }
+
+        .legal-email {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Ad Banner Horizontal Styles */
+        .ad-banner-horizontal {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 1rem 0;
+        }
+
+        .ad-banner-horizontal > div {
+            width: 100%;
+            max-width: 970px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .stat-number {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Play!it</div>
+            <ul class="nav-links">
+                <li><a href="#home">Início</a></li>
+                <li><a href="#games">Jogos</a></li>
+                <li><a href="#" onclick="openSupport(); return false;">Suporte</a></li>
+                <li><a href="#" onclick="openTerms(); return false;">Termos</a></li>
+            </ul>
+            <div class="auth-buttons" id="authButtons">
+                <button class="btn btn-outline" onclick="openLogin()">Entrar</button>
+                <button class="btn btn-primary" onclick="openRegister()">Cadastrar</button>
+            </div>
+            <div class="user-info" id="userInfo">
+                <span id="userName">👤 Usuário</span>
+                <button class="btn btn-outline" onclick="logout()" style="padding: 0.5rem 1rem;">Sair</button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <h1>Play!it</h1>
+            <p>Descubra, baixe e jogue os melhores jogos open source completamente gratuitos. Código aberto, diversão ilimitada!</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="document.getElementById('games').scrollIntoView({behavior: 'smooth'})">
+                    Explorar Jogos
+                </button>
+                <button class="btn btn-outline" onclick="openSupport()">
+                    Precisa de Ajuda?
+                </button>
+            </div>
+        </section>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number">50+</div>
+                <div class="stat-label">Jogos Disponíveis</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Gratuito</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">Open</div>
+                <div class="stat-label">Código Aberto</div>
+            </div>
+        </div>
+
+        <!-- BANNER HORIZONTAL 1 - Após estatísticas -->
+        <div style="max-width: 1400px; margin: 2rem auto; padding: 0 2rem;">
+            <div class="ad-banner-horizontal">
+                <!-- 
+                ====================================================================
+                BANNER TOPO - Cole seu código aqui (728x90 ou responsivo)
+                ====================================================================
+                Recomendado: Google AdSense Banner Horizontal
+                -->
+                <div style="min-height: 90px; background: rgba(124, 58, 237, 0.05); border: 1px dashed rgba(124, 58, 237, 0.3); border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+                    <span style="color: var(--text-muted); font-size: 0.85rem;">📢 Espaço para Banner 728x90</span>
+                </div>
+            </div>
+        </div>
+
+        <section class="games-section" id="games">
+            <h2 class="section-title">Biblioteca de Jogos</h2>
+            <p class="section-subtitle">Todos os jogos são 100% gratuitos, open source e verificados</p>
+            
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">Todos</button>
+                <button class="filter-btn" data-filter="action">Ação</button>
+                <button class="filter-btn" data-filter="strategy">Estratégia</button>
+                <button class="filter-btn" data-filter="racing">Corrida</button>
+                <button class="filter-btn" data-filter="puzzle">Puzzle</button>
+                <button class="filter-btn" data-filter="rpg">RPG</button>
+            </div>
+
+            <div class="games-grid" id="gamesGrid">
+                <!-- Games will be loaded by JavaScript -->
+            </div>
+        </section>
+
+        <!-- BANNER HORIZONTAL 2 - Antes do rodapé -->
+        <div style="max-width: 1400px; margin: 3rem auto 4rem; padding: 0 2rem;">
+            <div class="ad-banner-horizontal">
+                <!-- 
+                ====================================================================
+                BANNER RODAPÉ - Cole seu código aqui (970x250 ou responsivo)
+                ====================================================================
+                Recomendado: Banner grande ou Native Ads
+                -->
+                <div style="min-height: 250px; background: rgba(236, 72, 153, 0.05); border: 1px dashed rgba(236, 72, 153, 0.3); border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 0.5rem;">
+                    <span style="color: var(--text-muted); font-size: 0.85rem;">📢 Espaço para Banner 970x250</span>
+                    <span style="color: var(--text-muted); font-size: 0.75rem;">Ou anúncios nativos/vídeo</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Login</h2>
+                <button class="close-modal" onclick="closeModal('loginModal')">&times;</button>
+            </div>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="loginEmail" required placeholder="seu@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Senha</label>
+                    <input type="password" id="loginPassword" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Entrar</button>
+                <p class="form-link">
+                    Não tem conta? <a href="#" onclick="closeModal('loginModal'); openRegister(); return false;">Cadastre-se</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Cadastro</h2>
+                <button class="close-modal" onclick="closeModal('registerModal')">&times;</button>
+            </div>
+            <form onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label>Nome de Usuário</label>
+                    <input type="text" id="regUsername" required placeholder="seunome">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="regEmail" required placeholder="seu@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Senha</label>
+                    <input type="password" id="regPassword" required placeholder="••••••••">
+                </div>
+                <div class="form-group">
+                    <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                        <input type="checkbox" required>
+                        <span>Aceito os <a href="#" onclick="openTerms(); return false;" style="color: var(--primary);">Termos de Uso</a></span>
+                    </label>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Criar Conta</button>
+                <p class="form-link">
+                    Já tem conta? <a href="#" onclick="closeModal('registerModal'); openLogin(); return false;">Faça login</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Support Modal -->
+    <div id="supportModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Suporte</h2>
+                <button class="close-modal" onclick="closeModal('supportModal')">&times;</button>
+            </div>
+            <form onsubmit="handleSupport(event)">
+                <div class="form-group">
+                    <label>Nome</label>
+                    <input type="text" required placeholder="Seu nome">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" required placeholder="seu@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Assunto</label>
+                    <input type="text" required placeholder="Como podemos ajudar?">
+                </div>
+                <div class="form-group">
+                    <label>Mensagem</label>
+                    <textarea rows="5" required placeholder="Descreva seu problema ou dúvida em detalhes..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Enviar Mensagem</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Terms Modal -->
+    <div id="termsModal" class="modal">
+        <div class="modal-content" style="max-width: 700px; max-height: 80vh; overflow-y: auto;">
+            <div class="modal-header">
+                <h2 class="modal-title">Termos</h2>
+                <button class="close-modal" onclick="closeModal('termsModal')">&times;</button>
+            </div>
+            <div style="color: var(--text-muted); line-height: 1.9;">
+                <h3 style="color: var(--primary); margin-top: 1.5rem; font-size: 1.2rem;">1. Sobre o Play!it</h3>
+                <p>Play!it é uma plataforma gratuita que agrega e facilita o acesso a jogos open source. Não hospedamos os jogos, apenas fornecemos links para suas fontes oficiais.</p>
+
+                <h3 style="color: var(--primary); margin-top: 1.5rem; font-size: 1.2rem;">2. Licenças Open Source</h3>
+                <p>Todos os jogos listados são distribuídos sob licenças de código aberto reconhecidas (GPL, MIT, Apache, BSD, etc.). Cada jogo possui sua própria licença que deve ser respeitada.</p>
+
+                <h3 style="color: var(--primary); margin-top: 1.5rem; font-size: 1.2rem;">3. Downloads e Links</h3>
+                <p>Os downloads redirecionam para os sites oficiais dos desenvolvedores ou repositórios verificados (GitHub, SourceForge, sites oficiais). Play!it não hospeda arquivos executáveis.</p>
+
+                <h3 style="color: var(--primary); margin-top: 1.5rem; font-size: 1.2rem;">4. Gratuidade</h3>
+                <p>Todos os jogos na plataforma são 100% gratuitos. Nunca cobramos por downloads ou acesso aos jogos.</p>
+
+                <h3 style="color: var(--primary); margin-top: 1.5rem; font-size: 1.2rem;">5. Publicidade</h3>
+                <p>Exibimos anúncios nas páginas de download para manter o serviço gratuito. Os anúncios não afetam a segurança ou qualidade dos downloads.</p>
+
+                <h3 style="color: var(--primary); margin-top: 1.5rem; font-size: 1.2rem;">6. Privacidade</h3>
+                <p>Respeitamos sua privacidade. Coletamos apenas dados essenciais para o funcionamento do site. Não vendemos informações pessoais.</p>
+
+                <h3 style="color: var(--primary); margin-top: 1.5rem; font-size: 1.2rem;">7. Uso Responsável</h3>
+                <p>Os usuários concordam em usar a plataforma e os jogos de forma legal e ética, respeitando as leis locais e os direitos dos desenvolvedores.</p>
+
+                <h3 style="color: var(--primary); margin-top: 1.5rem; font-size: 1.2rem;">8. Isenção de Responsabilidade</h3>
+                <p>Play!it não se responsabiliza por problemas técnicos dos jogos, incompatibilidades ou quaisquer danos resultantes do uso dos softwares baixados.</p>
+
+                <h3 style="color: var(--primary); margin-top: 1.5rem; font-size: 1.2rem;">9. Propriedade Intelectual</h3>
+                <p>Todos os jogos pertencem aos seus respectivos criadores. Play!it respeita direitos autorais e apenas promove softwares oficialmente open source.</p>
+
+                <h3 style="color: var(--primary); margin-top: 1.5rem; font-size: 1.2rem;">10. Contato Legal</h3>
+                <p>Para questões legais, reclamações de autoridades reguladoras (incluindo ANATEL) ou direitos autorais, entre em contato:</p>
+                <p style="text-align: center; margin-top: 1rem;">
+                    <strong style="color: var(--primary); font-size: 1.1rem;">daviv4926@gmail.com</strong>
+                </p>
+
+                <h3 style="color: var(--primary); margin-top: 1.5rem; font-size: 1.2rem;">11. Modificações</h3>
+                <p>Reservamo-nos o direito de modificar estes termos. Alterações significativas serão notificadas aos usuários.</p>
+
+                <p style="margin-top: 2.5rem; text-align: center; color: var(--text); font-weight: 600;">
+                    Última atualização: Fevereiro de 2026
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Download Modal -->
+    <div id="downloadModal" class="modal">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h2 class="modal-title">Download</h2>
+                <button class="close-modal" onclick="closeModal('downloadModal')">&times;</button>
+            </div>
+            <div id="downloadContent">
+                <div class="download-info">
+                    <div class="download-game-title" id="downloadGameTitle"></div>
+                    <div class="download-details" id="downloadDetails"></div>
+                </div>
+
+                <!-- ANÚNCIO NO DOWNLOAD - Cole seu código aqui -->
+                <div class="download-ad" id="downloadAdSpace">
+                    <!-- 
+                    ====================================================================
+                    INSTRUÇÃO: Cole seu código de anúncio aqui
+                    ====================================================================
+                    
+                    OPÇÃO 1 - Google AdSense (Melhor CPM):
+                    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXX"
+                         crossorigin="anonymous"></script>
+                    <ins class="adsbygoogle"
+                         style="display:block"
+                         data-ad-client="ca-pub-XXXXXXXX"
+                         data-ad-slot="XXXXXXXXXX"
+                         data-ad-format="auto"
+                         data-full-width-responsive="true"></ins>
+                    <script>
+                         (adsbygoogle = window.adsbygoogle || []).push({});
+                    </script>
+                    
+                    OU
+                    
+                    OPÇÃO 2 - PropellerAds (Sem aprovação):
+                    <script type="text/javascript">
+                        atOptions = {
+                            'key' : 'SUA_CHAVE_AQUI',
+                            'format' : 'iframe',
+                            'height' : 250,
+                            'width' : 300,
+                            'params' : {}
+                        };
+                    </script>
+                    <script type="text/javascript" src="//www.profitabledisplayformat.com/SUA_CHAVE/invoke.js"></script>
+                    
+                    ====================================================================
+                    -->
+                </div>
+
+                <div class="download-countdown" id="downloadCountdown">
+                    <div class="countdown-text">Seu download será liberado em:</div>
+                    <div class="countdown-timer" id="countdownTimer">5</div>
+                </div>
+
+                <button class="btn btn-download" id="downloadButton" disabled style="opacity: 0.5;">
+                    <span id="downloadButtonText">Aguarde o anúncio...</span> <span id="downloadButtonTimer">(5s)</span>
+                </button>
+
+                <p style="text-align: center; color: var(--text-muted); margin-top: 1.5rem; font-size: 0.9rem;">
+                    ✅ Download seguro e verificado<br>
+                    📂 Você será redirecionado para o site oficial
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Play!it</h3>
+                <p>
+                    Plataforma dedicada a promover e facilitar o acesso a jogos open source de qualidade. 
+                    Código aberto, diversão para todos!
+                </p>
+                <div class="social-links">
+                    <a href="#" class="social-link">🐙</a>
+                    <a href="#" class="social-link">🐦</a>
+                    <a href="#" class="social-link">💬</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Links</h3>
+                <a href="#home">Início</a>
+                <a href="#games">Jogos</a>
+                <a href="#" onclick="openSupport(); return false;">Suporte</a>
+                <a href="#" onclick="openTerms(); return false;">Termos de Uso</a>
+            </div>
+            <div class="footer-section">
+                <h3>Recursos</h3>
+                <a href="https://opensource.org" target="_blank">Open Source Initiative</a>
+                <a href="https://github.com" target="_blank">GitHub</a>
+                <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank">Licença GPL</a>
+                <a href="https://creativecommons.org" target="_blank">Creative Commons</a>
+            </div>
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <p>
+                    Contato para questões legais,<br>
+                    autoridades e ANATEL:<br><br>
+                    <span class="legal-email">daviv4926@gmail.com</span>
+                </p>
+            </div>
+        </div>
+        <div class="legal-notice">
+            <p>© 2026 Play!it - Todos os direitos dos jogos pertencem aos seus respectivos desenvolvedores</p>
+            <p>Jogos distribuídos sob licenças open source (GPL, MIT, Apache, BSD)</p>
+            <p>Play!it não hospeda arquivos - apenas fornece links para fontes oficiais verificadas</p>
+            <p style="margin-top: 1rem;">Contato legal e autoridades: <span class="legal-email">daviv4926@gmail.com</span></p>
+        </div>
+    </footer>
+
+    <script>
+        // Games Database - Real Open Source Games
+        const games = [
+            {
+                id: '0ad',
+                title: '0 A.D.',
+                emoji: '🏛️',
+                description: 'Jogo de estratégia em tempo real gratuito sobre guerras antigas e construção de impérios.',
+                category: 'strategy',
+                license: 'GPL-2.0',
+                platform: 'Windows, Mac, Linux',
+                size: '~800 MB',
+                url: 'https://play0ad.com/download/',
+                tags: ['RTS', 'Estratégia', 'Multiplayer', 'Histórico']
+            },
+            {
+                id: 'minetest',
+                title: 'Minetest',
+                emoji: '⛏️',
+                description: 'Motor de jogo voxel sandbox infinitamente modificável com suporte extensivo a mods.',
+                category: 'action',
+                license: 'LGPL-2.1',
+                platform: 'Windows, Mac, Linux, Android',
+                size: '~30 MB',
+                url: 'https://www.minetest.net/downloads/',
+                tags: ['Sandbox', 'Voxel', 'Mods', 'Multiplayer']
+            },
+            {
+                id: 'supertuxkart',
+                title: 'SuperTuxKart',
+                emoji: '🏎️',
+                description: 'Jogo de corrida kart 3D arcade com pistas coloridas e personagens divertidos.',
+                category: 'racing',
+                license: 'GPL-3.0',
+                platform: 'Windows, Mac, Linux',
+                size: '~600 MB',
+                url: 'https://supertuxkart.net/Download',
+                tags: ['Corrida', 'Arcade', 'Família', 'Multiplayer']
+            },
+            {
+                id: 'wesnoth',
+                title: 'Battle for Wesnoth',
+                emoji: '⚔️',
+                description: 'RPG tático por turnos de fantasia com campanhas épicas e modo multiplayer.',
+                category: 'rpg',
+                license: 'GPL-2.0',
+                platform: 'Windows, Mac, Linux, iOS',
+                size: '~450 MB',
+                url: 'https://www.wesnoth.org/downloads',
+                tags: ['RPG', 'Tático', 'Turnos', 'Fantasia']
+            },
+            {
+                id: 'openttd',
+                title: 'OpenTTD',
+                emoji: '🚂',
+                description: 'Simulador de gestão de transporte e logística empresarial baseado em Transport Tycoon.',
+                category: 'strategy',
+                license: 'GPL-2.0',
+                platform: 'Windows, Mac, Linux',
+                size: '~40 MB',
+                url: 'https://www.openttd.org/downloads/openttd-releases/latest',
+                tags: ['Simulação', 'Estratégia', 'Gestão', 'Transporte']
+            },
+            {
+                id: 'hedgewars',
+                title: 'Hedgewars',
+                emoji: '🦔',
+                description: 'Jogo de estratégia por turnos com ouriços armados inspirado em Worms.',
+                category: 'strategy',
+                license: 'GPL-2.0',
+                platform: 'Windows, Mac, Linux',
+                size: '~300 MB',
+                url: 'https://www.hedgewars.org/download.html',
+                tags: ['Estratégia', 'Turnos', 'Multiplayer', 'Divertido']
+            },
+            {
+                id: 'endless-sky',
+                title: 'Endless Sky',
+                emoji: '🚀',
+                description: 'RPG de exploração espacial 2D com comércio, combate e storytelling envolvente.',
+                category: 'rpg',
+                license: 'GPL-3.0',
+                platform: 'Windows, Mac, Linux',
+                size: '~200 MB',
+                url: 'https://endless-sky.github.io/',
+                tags: ['Espaço', 'RPG', 'Exploração', 'Comércio']
+            },
+            {
+                id: 'xonotic',
+                title: 'Xonotic',
+                emoji: '🎯',
+                description: 'FPS arena multiplayer de ritmo acelerado com gráficos impressionantes.',
+                category: 'action',
+                license: 'GPL-3.0',
+                platform: 'Windows, Mac, Linux',
+                size: '~1 GB',
+                url: 'https://xonotic.org/download/',
+                tags: ['FPS', 'Multiplayer', 'Arena', 'Ação']
+            },
+            {
+                id: 'freeciv',
+                title: 'Freeciv',
+                emoji: '🌍',
+                description: 'Jogo de estratégia por turnos de construção de civilizações inspirado em Civilization.',
+                category: 'strategy',
+                license: 'GPL-2.0',
+                platform: 'Windows, Mac, Linux',
+                size: '~60 MB',
+                url: 'https://www.freeciv.org/download.html',
+                tags: ['Estratégia', '4X', 'Turnos', 'Civilização']
+            },
+            {
+                id: 'teeworlds',
+                title: 'Teeworlds',
+                emoji: '🎮',
+                description: 'Jogo de tiro multiplayer 2D rápido e divertido com física única.',
+                category: 'action',
+                license: 'Zlib',
+                platform: 'Windows, Mac, Linux',
+                size: '~15 MB',
+                url: 'https://www.teeworlds.com/?page=downloads',
+                tags: ['Multiplayer', '2D', 'Ação', 'Rápido']
+            },
+            {
+                id: 'warzone2100',
+                title: 'Warzone 2100',
+                emoji: '🤖',
+                description: 'RTS 3D pós-apocalíptico com tecnologia avançada e batalhas épicas.',
+                category: 'strategy',
+                license: 'GPL-2.0',
+                platform: 'Windows, Mac, Linux',
+                size: '~350 MB',
+                url: 'https://wz2100.net/downloads/',
+                tags: ['RTS', '3D', 'Sci-Fi', 'Estratégia']
+            },
+            {
+                id: 'pingus',
+                title: 'Pingus',
+                emoji: '🐧',
+                description: 'Jogo de puzzle sobre guiar pinguins até a saída em níveis desafiadores.',
+                category: 'puzzle',
+                license: 'GPL-3.0',
+                platform: 'Windows, Mac, Linux',
+                size: '~40 MB',
+                url: 'https://pingus.seul.org/',
+                tags: ['Puzzle', 'Lógica', 'Casual', 'Família']
+            }
+        ];
+
+        // Load games into grid
+        function loadGames(filter = 'all') {
+            const grid = document.getElementById('gamesGrid');
+            const filteredGames = filter === 'all' 
+                ? games 
+                : games.filter(game => game.category === filter);
+
+            grid.innerHTML = filteredGames.map(game => `
+                <div class="game-card" onclick="openDownload('${game.id}')">
+                    <div class="game-image">${game.emoji}</div>
+                    <div class="game-content">
+                        <div class="game-header">
+                            <div>
+                                <div class="game-title">${game.title}</div>
+                            </div>
+                            <div class="game-license">${game.license}</div>
+                        </div>
+                        <p class="game-desc">${game.description}</p>
+                        <div class="game-info">
+                            <div class="game-info-item">
+                                <span>💾</span>
+                                <span>${game.size}</span>
+                            </div>
+                            <div class="game-info-item">
+                                <span>🖥️</span>
+                                <span>${game.platform.split(',')[0]}</span>
+                            </div>
+                        </div>
+                        <div class="game-tags">
+                            ${game.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                        </div>
+                        <button class="btn btn-download" onclick="event.stopPropagation(); openDownload('${game.id}')">
+                            Baixar Grátis
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Filter functionality
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                loadGames(this.dataset.filter);
+            });
+        });
+
+        // Modal functions
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function openLogin() {
+            openModal('loginModal');
+        }
+
+        function openRegister() {
+            openModal('registerModal');
+        }
+
+        function openSupport() {
+            openModal('supportModal');
+        }
+
+        function openTerms() {
+            openModal('termsModal');
+        }
+
+        // Close modal on outside click
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Auth handlers
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const username = email.split('@')[0];
+            
+            localStorage.setItem('loggedIn', 'true');
+            localStorage.setItem('username', username);
+            
+            updateAuthUI();
+            closeModal('loginModal');
+            
+            alert('Login realizado com sucesso! Bem-vindo(a), ' + username + '! 🎮');
+        }
+
+        function handleRegister(event) {
+            event.preventDefault();
+            const username = document.getElementById('regUsername').value;
+            
+            localStorage.setItem('loggedIn', 'true');
+            localStorage.setItem('username', username);
+            
+            updateAuthUI();
+            closeModal('registerModal');
+            
+            alert('Conta criada com sucesso! Bem-vindo(a) ao Play!it, ' + username + '! 🎉');
+        }
+
+        function logout() {
+            localStorage.removeItem('loggedIn');
+            localStorage.removeItem('username');
+            updateAuthUI();
+            alert('Você saiu da sua conta. Até logo! 👋');
+        }
+
+        function updateAuthUI() {
+            const isLoggedIn = localStorage.getItem('loggedIn') === 'true';
+            const username = localStorage.getItem('username') || 'Usuário';
+            
+            if (isLoggedIn) {
+                document.getElementById('authButtons').style.display = 'none';
+                document.getElementById('userInfo').classList.add('logged-in');
+                document.getElementById('userName').textContent = '👤 ' + username;
+            } else {
+                document.getElementById('authButtons').style.display = 'flex';
+                document.getElementById('userInfo').classList.remove('logged-in');
+            }
+        }
+
+        function handleSupport(event) {
+            event.preventDefault();
+            alert('Mensagem enviada com sucesso! Nossa equipe responderá em breve. 📧');
+            closeModal('supportModal');
+        }
+
+        // Download with ad countdown
+        let downloadTimer;
+        function openDownload(gameId) {
+            const game = games.find(g => g.id === gameId);
+            if (!game) return;
+
+            // Set game info
+            const titleElement = document.getElementById('downloadGameTitle');
+            const detailsElement = document.getElementById('downloadDetails');
+            
+            if (titleElement) {
+                titleElement.textContent = game.title;
+            }
+            
+            if (detailsElement) {
+                detailsElement.innerHTML = `
+                    <div class="download-detail">
+                        <span>Licença:</span>
+                        <strong>${game.license}</strong>
+                    </div>
+                    <div class="download-detail">
+                        <span>Plataformas:</span>
+                        <strong>${game.platform}</strong>
+                    </div>
+                    <div class="download-detail">
+                        <span>Tamanho:</span>
+                        <strong>${game.size}</strong>
+                    </div>
+                `;
+            }
+
+            openModal('downloadModal');
+
+            // Reset countdown display
+            const countdownContainer = document.getElementById('downloadCountdown');
+            if (countdownContainer) {
+                countdownContainer.style.display = 'block';
+            }
+
+            // Countdown
+            let seconds = 5;
+            const timerElement = document.getElementById('countdownTimer');
+            const buttonTimerElement = document.getElementById('downloadButtonTimer');
+            const buttonTextElement = document.getElementById('downloadButtonText');
+            const downloadButton = document.getElementById('downloadButton');
+
+            if (downloadButton) {
+                downloadButton.disabled = true;
+                downloadButton.style.opacity = '0.5';
+            }
+
+            // Clear any existing timer
+            if (downloadTimer) {
+                clearInterval(downloadTimer);
+            }
+
+            downloadTimer = setInterval(() => {
+                seconds--;
+                
+                if (timerElement) {
+                    timerElement.textContent = seconds;
+                }
+                
+                if (buttonTimerElement) {
+                    buttonTimerElement.textContent = `(${seconds}s)`;
+                }
+
+                if (seconds <= 0) {
+                    clearInterval(downloadTimer);
+                    
+                    if (countdownContainer) {
+                        countdownContainer.style.display = 'none';
+                    }
+                    
+                    if (downloadButton) {
+                        downloadButton.disabled = false;
+                        downloadButton.style.opacity = '1';
+                    }
+                    
+                    if (buttonTextElement) {
+                        buttonTextElement.textContent = '🎮 Iniciar Download';
+                    }
+                    
+                    if (buttonTimerElement) {
+                        buttonTimerElement.textContent = '';
+                    }
+                    
+                    if (downloadButton) {
+                        downloadButton.onclick = () => {
+                            window.open(game.url, '_blank');
+                            setTimeout(() => closeModal('downloadModal'), 500);
+                        };
+                    }
+                }
+            }, 1000);
+        }
+
+        // Reset download modal when closed
+        const closeDownloadBtn = document.querySelector('#downloadModal .close-modal');
+        if (closeDownloadBtn) {
+            closeDownloadBtn.addEventListener('click', () => {
+                if (downloadTimer) {
+                    clearInterval(downloadTimer);
+                }
+                
+                const countdownContainer = document.getElementById('downloadCountdown');
+                const timerElement = document.getElementById('countdownTimer');
+                const buttonTimerElement = document.getElementById('downloadButtonTimer');
+                const buttonTextElement = document.getElementById('downloadButtonText');
+                const downloadButton = document.getElementById('downloadButton');
+                
+                if (countdownContainer) {
+                    countdownContainer.style.display = 'block';
+                }
+                
+                if (timerElement) {
+                    timerElement.textContent = '5';
+                }
+                
+                if (buttonTimerElement) {
+                    buttonTimerElement.textContent = '(5s)';
+                }
+                
+                if (buttonTextElement) {
+                    buttonTextElement.textContent = 'Aguarde o anúncio...';
+                }
+                
+                if (downloadButton) {
+                    downloadButton.disabled = true;
+                    downloadButton.style.opacity = '0.5';
+                    downloadButton.onclick = null;
+                }
+            });
+        }
+
+        // Initialize
+        loadGames();
+        updateAuthUI();
+    </script>
+</body>
+</html>
